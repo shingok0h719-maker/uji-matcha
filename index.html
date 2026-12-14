@@ -1420,6 +1420,12 @@
   }
   body.ja .hero-title { max-width: none; font-size: clamp(1.7rem, 3.2vw, 3.2rem); line-height: 1.5; }
   .hero-title em { color: var(--gold-light); }
+  /* text-only hero: plain forest ground, no photograph */
+  .hero-media--plain {
+    background:
+      radial-gradient(ellipse at 50% 38%, rgba(45, 90, 61, 0.55) 0%, rgba(26, 58, 42, 0) 62%),
+      var(--forest);
+  }
   .hero-vmark {
     position: absolute; z-index: 2; left: 3rem; top: 7rem;
     writing-mode: vertical-rl; font-family: 'Noto Serif JP', serif; font-weight: 400;
@@ -1674,18 +1680,13 @@
 <!-- HERO
      The land, full height, and one headline at its foot. Nothing else. -->
 <section class="hero">
-  <figure class="hero-media">
-    <img class="hero-photo" id="hero-photo"
-         src="uji-farms.jpg"
-         alt="Terraced tea fields on the hills at Uji, each plot planted and clipped along its own lines."
-         data-alt-en="Terraced tea fields on the hills at Uji, each plot planted and clipped along its own lines."
-         data-alt-ja="宇治の丘に広がる段々の茶園。茶園ごとに、畝の向きも仕立ても異なります。"
-         width="1920" height="1280"
-         fetchpriority="high" decoding="async">
-  </figure>
+  <!-- Photo removed 2026-12-14: uji-farms.jpg shows Ishidera, Wazuka (not
+       Uji City) and was captioned "Uji, Kyoto". The file stays in the folder.
+       If it returns, its label must read "Ishidera, Wazuka, Kyoto" /
+       「京都府和束町石寺」. Until then the hero is text on plain ground. -->
+  <div class="hero-media hero-media--plain" aria-hidden="true"></div>
   <p class="hero-vmark" aria-hidden="true">宇治</p>
   <div class="hero-text">
-    <div class="hero-eyebrow fade-up">Uji, Kyoto · 宇治、京都</div>
     <h1 class="hero-title fade-up delay-1">
       <span lang-en>Matcha has never been more popular.<br>Uji has never had <em>fewer farmers.</em></span>
       <span lang-ja style="display:none;">抹茶は、かつてなく飲まれている。<br>宇治の茶農家は、<em>かつてなく少ない。</em></span>
